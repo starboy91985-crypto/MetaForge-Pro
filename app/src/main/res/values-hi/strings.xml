@@ -125,4 +125,23 @@
     <string name="app_lock_toggle">ऐप खोलते समय लॉक मांगें</string>
     <string name="about_section">MetaForge Pro के बारे में</string>
     <string name="built_by">%1$s द्वारा निर्मित</string>
+
+    <!-- v1.1 Video, Loading, Edit Provenance & Google Photos UI -->
+    <string name="loading_studio">MetaForge स्टूडियो शुरू हो रहा है…</string>
+    <string name="loading_scanning">फ़ोटो, वीडियो और मेटाडेटा स्कैन हो रहा है…</string>
+    <string name="filter_photos">फ़ोटो</string>
+    <string name="filter_videos">वीडियो</string>
+    <string name="filter_edited">एडिटेड</string>
+    <string name="today_label">आज</string>
+    <string name="yesterday_label">कल</string>
+    <string name="edit_provenance_title">एडिट स्रोत और टूल जानकारी</string>
+    <string name="edit_status_original">असली कैमरा कैप्चर</string>
+    <string name="edit_status_edited">एडिट / री-एन्कोडेड</string>
+    <string name="edit_status_ai">AI-जनित / सिंथेटिक</string>
+    <string name="detected_tool">पहचाना गया टूल / ऐप</string>
+    <string name="edit_platform">स्रोत / प्लेटफ़ॉर्म</string>
+    <string name="edit_history_timeline">एडिट टाइमलाइन (XMP हिस्ट्री)</string>
+    <string name="video_telemetry">वीडियो और ऑडियो टेलीमेट्री</string>
+    <string name="view_welcome_tour">वेलकम स्क्रीन देखें</string>
+    <string name="offline_badge">100% ऑफ़लाइन · बिना इंटरनेट</string>
 </resources>

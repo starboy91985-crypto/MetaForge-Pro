@@ -101,12 +101,20 @@ class StudioViewModel(application: Application) : AndroidViewModel(application) 
         }
         .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
 
+    private val _showWelcomeTour = MutableStateFlow(false)
+    val showWelcomeTour: StateFlow<Boolean> = _showWelcomeTour.asStateFlow()
+
+    fun setShowWelcomeTour(show: Boolean) { _showWelcomeTour.value = show }
+
     val filteredPhotos: StateFlow<List<GalleryPhoto>> = combine(
         _allPhotos, _searchQuery, _activeFilter, _selectedFolder
     ) { photos, query, filter, folder ->
         photos.filter { p ->
             val matchesFilter = when (filter) {
                 GalleryFilter.ALL -> true
+                GalleryFilter.PHOTOS -> p.mediaType == com.starboyzind.metaforgepro.metadata.MediaType.PHOTO
+                GalleryFilter.VIDEOS -> p.mediaType == com.starboyzind.metaforgepro.metadata.MediaType.VIDEO
+                GalleryFilter.EDITED -> p.isEdited
                 GalleryFilter.HAS_GPS -> p.hasGps
                 GalleryFilter.HAS_AI_TAGS -> p.hasAiTags
                 GalleryFilter.JPG -> p.mimeType.contains("jpeg", true) || p.mimeType.contains("jpg", true)
@@ -120,7 +128,8 @@ class StudioViewModel(application: Application) : AndroidViewModel(application) 
             val matchesQuery = q.isEmpty() ||
                 p.displayName.contains(q, ignoreCase = true) ||
                 p.cameraModel.contains(q, ignoreCase = true) ||
-                p.folderName.contains(q, ignoreCase = true)
+                p.folderName.contains(q, ignoreCase = true) ||
+                p.editToolSummary.contains(q, ignoreCase = true)
             matchesFilter && matchesFolder && matchesQuery
         }
     }.stateIn(viewModelScope, SharingStarted.Lazily, emptyList())

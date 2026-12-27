@@ -2,6 +2,8 @@ package com.starboyzind.metaforgepro
 
 import com.starboyzind.metaforgepro.metadata.AiTagScanner
 import com.starboyzind.metaforgepro.metadata.BinaryMetadataParser
+import com.starboyzind.metaforgepro.metadata.EditProvenanceDetector
+import com.starboyzind.metaforgepro.metadata.EditStatus
 import com.starboyzind.metaforgepro.metadata.EditableMetadata
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -66,6 +68,30 @@ class BinaryMetadataParserTest {
         val reParsed = BinaryMetadataParser.parse(stripped)
         assertFalse(reParsed.xmpXml != null)
         assertTrue(reParsed.c2paBoxes.isEmpty())
+    }
+
+    @Test
+    fun `detects edit tool and XMP history timeline`() {
+        val xmp = """
+            <x:xmpmeta><rdf:Description xmp:CreatorTool="Adobe Photoshop 25.0">
+            <xmpMM:History><rdf:Seq>
+            <rdf:li stEvt:action="created" stEvt:softwareAgent="Adobe Lightroom Classic" stEvt:when="2026-10-01T10:00:00Z"/>
+            <rdf:li stEvt:action="saved" stEvt:softwareAgent="Adobe Photoshop 25.0" stEvt:when="2026-10-01T12:15:00Z"/>
+            </rdf:Seq></xmpMM:History></rdf:Description></x:xmpmeta>
+        """.trimIndent()
+        val report = EditProvenanceDetector.analyze(
+            exif = EditableMetadata(software = "Adobe Photoshop 25.0"),
+            xmpXml = xmp,
+            iptcTags = emptyMap(),
+            pngChunks = emptyList(),
+            c2paBoxes = emptyList(),
+            aiFindings = emptyList(),
+            videoInfo = null,
+            fileName = "portrait_edit.jpg"
+        )
+        assertEquals(EditStatus.EDITED_OR_REENCODED, report.status)
+        assertEquals("Adobe Photoshop", report.detectedTool)
+        assertEquals(2, report.xmpHistorySteps.size)
     }
 
     private fun buildChunk(type: String, data: ByteArray): ByteArray {

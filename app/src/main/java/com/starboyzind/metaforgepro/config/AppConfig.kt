@@ -3,7 +3,7 @@ package com.starboyzind.metaforgepro.config
 object AppConfig {
     const val APP_NAME = "MetaForge Pro"
     const val DEVELOPER_NAME = "STARBOYZIND"
-    const val VERSION_NAME = "1.0.0"
+    const val VERSION_NAME = "1.1.0"
 
     const val KEYSTORE_ALIAS = "metaforge_pro_master_aes_v1"
     const val VAULT_DIR_NAME = ".metaforge_vault"

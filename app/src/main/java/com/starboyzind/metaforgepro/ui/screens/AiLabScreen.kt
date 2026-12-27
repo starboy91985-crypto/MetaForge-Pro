@@ -90,6 +90,10 @@ fun AiLabScreen(
         val findings = inspection.aiFindings
         val hasAi = findings.isNotEmpty()
 
+        inspection.editProvenance?.let { prov ->
+            EditProvenanceCard(prov)
+        }
+
         // Report Verdict Banner
         Surface(
             color = if (hasAi) tokens.accentAmber.copy(alpha = 0.14f) else tokens.signalEmerald.copy(alpha = 0.14f),

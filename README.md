@@ -10,16 +10,24 @@ Built by **STARBOYZIND** · Kotlin · Jetpack Compose · Material 3 · MVVM · R
 
 ## Download APK
 Download the signed, R8-minified **100% Offline Release APK** directly:
-- **[MetaForgePro-v1.0.0.apk (2.2 MB)](https://github.com/starboy91985-crypto/MetaForge-Pro/raw/main/releases/MetaForgePro-v1.0.0.apk)** · or browse [GitHub Releases](../../releases/latest)
+- **[MetaForgePro-v1.1.0.apk (Latest)](https://github.com/starboy91985-crypto/MetaForge-Pro/raw/main/releases/MetaForgePro-v1.1.0.apk)** · or browse [GitHub Releases](../../releases/latest)
 
 ---
 
 ## Core Features
 
-### 1. Pro Studio Gallery
-- Virtualized high-speed photo grid powered by **Coil**
-- Smart filter chips: **All**, **Has GPS**, **Has AI Tags**, **JPG**, **PNG**, **WEBP**, **RAW**, **Heavy Meta**
-- Folder filter & instant search by camera model, date, or filename
+### 1. Google Photos-Style Gallery (Photos & Videos)
+- Date-grouped timeline (**Today**, **Yesterday**, **Month Year**) with edge-to-edge mosaic grid and **video duration pills**
+- Floating search pill bar + smart filter chips: **All**, **Photos**, **Videos**, **Edited**, **Has GPS**, **Has AI Tags**, **JPG**, **PNG**, **WEBP**, **RAW**, **Heavy Meta**
+- Branded animated **Welcome Screen** & **Loading Screen**
+
+### 2. Edit Origin & Tool Provenance Detector
+- Automatically identifies **Original Camera Capture** vs **Edited / Re-encoded** vs **AI-Generated / Synthetic**
+- Detects exact editing tools & platforms (Adobe Photoshop, Lightroom, CapCut, VN, InShot, KineMaster, Snapseed, PicsArt, DaVinci Resolve, Premiere Pro, FFmpeg/Lavf, HandBrake, WhatsApp/Telegram compression, Midjourney, Stable Diffusion, ComfyUI, Gemini, etc.)
+- Displays step-by-step **XMP Edit History (`xmpMM:History`)** timelines
+
+### 3. Deep Photo & Video Metadata Inspector
+- **Video & Audio Telemetry**: Duration, Video Codec (`H.264/HEVC/AV1`), FPS, Bitrate, Audio Codec/Channels/Sample Rate, Container Brand (`mp42`/`isom`/`qt`), Rotation, Encoder, and raw ISO BMFF MP4/MOV atoms (`©too`, `©swr`, `©xyz`, `XMP_`, `c2pa`)
 
 ### 2. Deep Metadata Inspector & Editor (EXIF, XMP, IPTC, PNG Chunks)
 - Built with `androidx.exifinterface` + a custom pure-Kotlin binary parser for **XMP XML packets**, **IPTC IIM (`APP13` / `8BIM`)**, **JUMBF/C2PA boxes (`APP11`)**, and **PNG `tEXt` / `iTXt` / `zTXt` chunks**

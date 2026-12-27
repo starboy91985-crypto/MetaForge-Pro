@@ -93,6 +93,7 @@ class MainActivity : AppCompatActivity() {
             val hasPinConfigured by viewModel.hasPinConfigured.collectAsState()
             val activeTab by viewModel.activeTab.collectAsState()
             val isVaultUnlocked by viewModel.isVaultUnlocked.collectAsState()
+            val showWelcomeTour by viewModel.showWelcomeTour.collectAsState()
 
             // Enforce FLAG_SECURE permanently inside Vault / Lock screens, or globally if toggled
             val shouldBlockScreenshots = flagSecureGlobal || isAppLocked || activeTab == WorkspaceTab.VAULT
@@ -115,7 +116,7 @@ class MainActivity : AppCompatActivity() {
 
             MetaForgeStudioTheme(mode = themeMode) {
                 when {
-                    !onboardingDone -> {
+                    !onboardingDone || showWelcomeTour -> {
                         OnboardingScreen(
                             currentTheme = themeMode,
                             currentLang = languageCode,
@@ -123,7 +124,10 @@ class MainActivity : AppCompatActivity() {
                             onSelectLang = viewModel::setLanguage,
                             onSavePin = viewModel::savePin,
                             onToggleBiometric = viewModel::setBiometricEnabled,
-                            onComplete = viewModel::completeOnboarding
+                            onComplete = {
+                                viewModel.setShowWelcomeTour(false)
+                                viewModel.completeOnboarding()
+                            }
                         )
                     }
                     isAppLocked -> {
@@ -361,6 +365,7 @@ private fun MainStudioShell(
             onToggleAppLock = viewModel::setAppLockEnabled,
             onToggleBiometric = viewModel::setBiometricEnabled,
             onSaveNewPin = viewModel::savePin,
+            onOpenWelcomeTour = { viewModel.setShowWelcomeTour(true) },
             onDismiss = { showSettings = false }
         )
     }

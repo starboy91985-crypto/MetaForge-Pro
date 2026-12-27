@@ -2,6 +2,11 @@ package com.starboyzind.metaforgepro.metadata
 
 import android.net.Uri
 
+enum class MediaType {
+    PHOTO,
+    VIDEO
+}
+
 data class GalleryPhoto(
     val id: Long,
     val uri: Uri,
@@ -13,15 +18,58 @@ data class GalleryPhoto(
     val height: Int,
     val dateAddedSec: Long,
     val dateTakenMs: Long,
+    val mediaType: MediaType = MediaType.PHOTO,
+    val durationMs: Long = 0L,
     val hasGps: Boolean = false,
     val hasAiTags: Boolean = false,
     val cameraModel: String = "",
-    val isHeavyMetadata: Boolean = false
+    val isHeavyMetadata: Boolean = false,
+    val isEdited: Boolean = false,
+    val editToolSummary: String = ""
 )
 
 enum class GalleryFilter {
-    ALL, HAS_GPS, HAS_AI_TAGS, JPG, PNG, WEBP, RAW, HEAVY_META
+    ALL, PHOTOS, VIDEOS, EDITED, HAS_GPS, HAS_AI_TAGS, JPG, PNG, WEBP, RAW, HEAVY_META
 }
+
+enum class EditStatus {
+    ORIGINAL_CAPTURE,
+    EDITED_OR_REENCODED,
+    AI_GENERATED
+}
+
+data class XmpHistoryStep(
+    val action: String,
+    val softwareAgent: String,
+    val timestamp: String,
+    val changed: String
+)
+
+data class EditProvenanceReport(
+    val status: EditStatus,
+    val detectedTool: String,
+    val platformOrigin: String,
+    val confidence: String,
+    val signals: List<String>,
+    val xmpHistorySteps: List<XmpHistoryStep> = emptyList()
+)
+
+data class VideoMetadataInfo(
+    val durationMs: Long = 0L,
+    val durationFormatted: String = "00:00",
+    val videoCodec: String = "—",
+    val audioCodec: String = "—",
+    val bitrateFormatted: String = "—",
+    val frameRate: String = "—",
+    val rotation: Int = 0,
+    val audioSampleRate: String = "—",
+    val audioChannels: String = "—",
+    val encoderTool: String = "",
+    val captureDate: String = "",
+    val locationRaw: String = "",
+    val containerBrand: String = "—",
+    val atomTags: Map<String, String> = emptyMap()
+)
 
 data class EditableMetadata(
     // Camera & Exposure
@@ -71,7 +119,7 @@ data class ForensicsReport(
 )
 
 data class AiTagFinding(
-    val source: String, // e.g., "XMP", "PNG iTXt", "C2PA JUMBF", "EXIF Software", "IPTC"
+    val source: String,
     val fieldName: String,
     val rawValue: String,
     val severity: AiFindingSeverity = AiFindingSeverity.AI_MARKER
@@ -91,11 +139,13 @@ data class FullPhotoInspection(
     val iptcTags: Map<String, String>,
     val pngTextChunks: List<PngTextChunk>,
     val c2paBoxes: List<JpegC2paBox>,
-    val aiFindings: List<AiTagFinding>
+    val aiFindings: List<AiTagFinding>,
+    val videoInfo: VideoMetadataInfo? = null,
+    val editProvenance: EditProvenanceReport? = null
 )
 
 data class PngTextChunk(
-    val chunkType: String, // tEXt, iTXt, zTXt
+    val chunkType: String,
     val keyword: String,
     val text: String
 )

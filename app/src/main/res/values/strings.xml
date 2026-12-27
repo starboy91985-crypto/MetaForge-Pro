@@ -125,4 +125,23 @@
     <string name="app_lock_toggle">Lock Entire App on Launch</string>
     <string name="about_section">About MetaForge Pro</string>
     <string name="built_by">Crafted by %1$s</string>
+
+    <!-- v1.1 Video, Loading, Edit Provenance & Google Photos UI -->
+    <string name="loading_studio">Initializing MetaForge Studio…</string>
+    <string name="loading_scanning">Scanning local photos, videos &amp; metadata…</string>
+    <string name="filter_photos">Photos</string>
+    <string name="filter_videos">Videos</string>
+    <string name="filter_edited">Edited</string>
+    <string name="today_label">Today</string>
+    <string name="yesterday_label">Yesterday</string>
+    <string name="edit_provenance_title">Edit Origin &amp; Tool Provenance</string>
+    <string name="edit_status_original">Original Camera Capture</string>
+    <string name="edit_status_edited">Edited / Re-encoded</string>
+    <string name="edit_status_ai">AI-Generated / Synthetic</string>
+    <string name="detected_tool">Detected Tool / App</string>
+    <string name="edit_platform">Origin / Platform</string>
+    <string name="edit_history_timeline">Edit Timeline (XMP History)</string>
+    <string name="video_telemetry">Video &amp; Audio Telemetry</string>
+    <string name="view_welcome_tour">View Welcome Screen</string>
+    <string name="offline_badge">100% OFFLINE · ZERO INTERNET</string>
 </resources>

@@ -44,9 +44,65 @@ object MetadataEngine {
 
     suspend fun inspectPhoto(context: Context, photo: GalleryPhoto): FullPhotoInspection? =
         withContext(Dispatchers.IO) {
+            if (photo.mediaType == MediaType.VIDEO) {
+                return@withContext inspectVideo(context, photo)
+            }
             val bytes = readOriginalBytes(context, photo.uri) ?: return@withContext null
             inspectBytes(photo, bytes)
         }
+
+    private fun inspectVideo(context: Context, photo: GalleryPhoto): FullPhotoInspection {
+        val headerBytes = runCatching {
+            context.contentResolver.openInputStream(photo.uri)?.use { input ->
+                val buf = ByteArray(512 * 1024)
+                val read = input.read(buf)
+                if (read > 0) buf.copyOf(read) else ByteArray(0)
+            }
+        }.getOrNull() ?: ByteArray(0)
+
+        val (videoInfo, atoms) = VideoMetadataParser.extractVideoInfo(context, photo.uri, headerBytes)
+        val editable = EditableMetadata(
+            make = atoms.atoms["Camera Make"].orEmpty(),
+            model = atoms.atoms["Camera Model"].orEmpty(),
+            dateTimeOriginal = videoInfo.captureDate,
+            latitude = parseIso6709Lat(videoInfo.locationRaw),
+            longitude = parseIso6709Lon(videoInfo.locationRaw),
+            artist = atoms.atoms["Artist"].orEmpty(),
+            copyright = atoms.atoms["Copyright"].orEmpty(),
+            software = videoInfo.encoderTool,
+            imageDescription = atoms.atoms["Comment"].orEmpty()
+        )
+        val binary = BinaryMetadataParser.ParsedBinaryMetadata(
+            xmpXml = atoms.xmpXml,
+            c2paBoxes = atoms.c2paBoxes
+        )
+        val aiFindings = AiTagScanner.scan(editable, binary)
+        val frameBmp = VideoMetadataParser.extractVideoFrame(context, photo.uri)
+        val forensics = buildVideoForensicsReport(photo, headerBytes, frameBmp)
+        val provenance = EditProvenanceDetector.analyze(
+            exif = editable,
+            xmpXml = atoms.xmpXml,
+            iptcTags = emptyMap(),
+            pngChunks = emptyList(),
+            c2paBoxes = atoms.c2paBoxes,
+            aiFindings = aiFindings,
+            videoInfo = videoInfo,
+            fileName = photo.displayName
+        )
+
+        return FullPhotoInspection(
+            photo = photo,
+            original = editable,
+            forensics = forensics,
+            xmpRawXml = atoms.xmpXml,
+            iptcTags = emptyMap(),
+            pngTextChunks = emptyList(),
+            c2paBoxes = atoms.c2paBoxes,
+            aiFindings = aiFindings,
+            videoInfo = videoInfo,
+            editProvenance = provenance
+        )
+    }
 
     fun inspectBytes(photo: GalleryPhoto, bytes: ByteArray): FullPhotoInspection {
         val exif = runCatching { ExifInterface(ByteArrayInputStream(bytes)) }.getOrNull()
@@ -54,6 +110,16 @@ object MetadataEngine {
         val binary = BinaryMetadataParser.parse(bytes)
         val aiFindings = AiTagScanner.scan(editable, binary)
         val forensics = buildForensicsReport(photo, bytes, exif)
+        val provenance = EditProvenanceDetector.analyze(
+            exif = editable,
+            xmpXml = binary.xmpXml,
+            iptcTags = binary.iptcTags,
+            pngChunks = binary.pngTextChunks,
+            c2paBoxes = binary.c2paBoxes,
+            aiFindings = aiFindings,
+            videoInfo = null,
+            fileName = photo.displayName
+        )
 
         return FullPhotoInspection(
             photo = photo,
@@ -63,7 +129,9 @@ object MetadataEngine {
             iptcTags = binary.iptcTags,
             pngTextChunks = binary.pngTextChunks,
             c2paBoxes = binary.c2paBoxes,
-            aiFindings = aiFindings
+            aiFindings = aiFindings,
+            videoInfo = null,
+            editProvenance = provenance
         )
     }
 
@@ -168,6 +236,73 @@ object MetadataEngine {
             blueHistogram = blueBins,
             dominantHexColors = dominantHex
         )
+    }
+
+    private fun buildVideoForensicsReport(
+        photo: GalleryPhoto,
+        headerBytes: ByteArray,
+        frameBmp: Bitmap?
+    ): ForensicsReport {
+        val w = frameBmp?.width?.takeIf { it > 0 } ?: photo.width
+        val h = frameBmp?.height?.takeIf { it > 0 } ?: photo.height
+        val mp = if (w > 0 && h > 0) DecimalFormat("0.00").format((w.toLong() * h) / 1_000_000.0) + " MP" else "—"
+        val ratio = if (w > 0 && h > 0) {
+            val g = gcd(w, h)
+            "${w / g}:${h / g}"
+        } else "—"
+
+        val redBins = IntArray(64)
+        val greenBins = IntArray(64)
+        val blueBins = IntArray(64)
+        val colorBuckets = HashMap<Int, Int>()
+
+        if (frameBmp != null) {
+            val scaled = Bitmap.createScaledBitmap(frameBmp, minOf(frameBmp.width, 192), minOf(frameBmp.height, 192), true)
+            val pixels = IntArray(scaled.width * scaled.height)
+            scaled.getPixels(pixels, 0, scaled.width, 0, 0, scaled.width, scaled.height)
+            for (p in pixels) {
+                val r = (p shr 16) and 0xFF
+                val g = (p shr 8) and 0xFF
+                val b = p and 0xFF
+                redBins[r shr 2]++
+                greenBins[g shr 2]++
+                blueBins[b shr 2]++
+                val bucket = ((r and 0xF0) shl 16) or ((g and 0xF0) shl 8) or (b and 0xF0)
+                colorBuckets[bucket] = (colorBuckets[bucket] ?: 0) + 1
+            }
+            if (scaled !== frameBmp) scaled.recycle()
+            frameBmp.recycle()
+        }
+
+        val dominantHex = colorBuckets.entries
+            .sortedByDescending { it.value }
+            .take(6)
+            .map { "#%06X".format(it.key) }
+
+        return ForensicsReport(
+            width = w,
+            height = h,
+            megapixels = mp,
+            aspectRatio = ratio,
+            colorSpace = "YUV / Rec.709",
+            fileSizeFormatted = formatBytes(photo.sizeBytes),
+            mimeType = photo.mimeType,
+            sha256 = KeystoreCryptoManager.sha256Hex(headerBytes) + " (header)",
+            redHistogram = redBins,
+            greenHistogram = greenBins,
+            blueHistogram = blueBins,
+            dominantHexColors = dominantHex
+        )
+    }
+
+    private fun parseIso6709Lat(raw: String): String {
+        val m = Regex("""([+-]\d+\.\d+)([+-]\d+\.\d+)""").find(raw)
+        return m?.groupValues?.getOrNull(1).orEmpty()
+    }
+
+    private fun parseIso6709Lon(raw: String): String {
+        val m = Regex("""([+-]\d+\.\d+)([+-]\d+\.\d+)""").find(raw)
+        return m?.groupValues?.getOrNull(2).orEmpty()
     }
 
     suspend fun reverseGeocode(context: Context, lat: Double, lon: Double): String =

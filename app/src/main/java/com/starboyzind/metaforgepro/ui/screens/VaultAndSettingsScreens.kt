@@ -307,6 +307,7 @@ fun SettingsDialog(
     onToggleAppLock: (Boolean) -> Unit,
     onToggleBiometric: (Boolean) -> Unit,
     onSaveNewPin: (String) -> Unit,
+    onOpenWelcomeTour: () -> Unit,
     onDismiss: () -> Unit
 ) {
     val tokens = LocalStudioTokens.current
@@ -399,6 +400,16 @@ fun SettingsDialog(
                         onSaveNewPin(newPin)
                         newPin = ""
                     }) { Text("Save PIN") }
+                }
+
+                OutlinedButton(
+                    onClick = {
+                        onDismiss()
+                        onOpenWelcomeTour()
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(stringResource(R.string.view_welcome_tour))
                 }
 
                 Row(verticalAlignment = Alignment.CenterVertically) {

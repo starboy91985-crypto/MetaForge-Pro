@@ -65,12 +65,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.starboyzind.metaforgepro.R
+import com.starboyzind.metaforgepro.metadata.EditProvenanceReport
+import com.starboyzind.metaforgepro.metadata.EditStatus
 import com.starboyzind.metaforgepro.metadata.EditableMetadata
 import com.starboyzind.metaforgepro.metadata.ForensicsReport
 import com.starboyzind.metaforgepro.metadata.FullPhotoInspection
 import com.starboyzind.metaforgepro.metadata.GalleryPhoto
+import com.starboyzind.metaforgepro.metadata.MediaType
 import com.starboyzind.metaforgepro.metadata.MetadataDiffItem
 import com.starboyzind.metaforgepro.metadata.MetadataEngine
+import com.starboyzind.metaforgepro.metadata.VideoMetadataInfo
 import com.starboyzind.metaforgepro.ui.DecryptedPreset
 import com.starboyzind.metaforgepro.ui.theme.LocalStudioTokens
 
@@ -208,10 +212,16 @@ fun InspectorScreen(
         Spacer(Modifier.height(12.dp))
 
         if (isInspecting || inspection == null) {
-            Box(modifier = Modifier.fillMaxWidth().height(200.dp), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(color = tokens.accentCyan)
-            }
+            StudioLoadingScreen(
+                message = stringResource(R.string.loading_scanning),
+                modifier = Modifier.height(340.dp)
+            )
         } else {
+            inspection.editProvenance?.let { prov ->
+                EditProvenanceCard(prov)
+                Spacer(Modifier.height(12.dp))
+            }
+
             when (activeTab) {
                 0 -> CameraTab(edited, onEditChange)
                 1 -> DateTimeTab(edited, onEditChange)
@@ -222,22 +232,24 @@ fun InspectorScreen(
 
             Spacer(Modifier.height(16.dp))
 
-            // Diff Preview & Save Bar
-            Button(
-                onClick = { showDiffDialog = true },
-                modifier = Modifier.fillMaxWidth(),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = tokens.accentCyan,
-                    contentColor = Color(0xFF031016)
-                ),
-                shape = RoundedCornerShape(14.dp)
-            ) {
-                Icon(Icons.Outlined.CompareArrows, contentDescription = null)
-                Spacer(Modifier.width(8.dp))
-                Text(
-                    text = "${stringResource(R.string.diff_preview)} (${diffs.size})",
-                    fontWeight = FontWeight.Bold
-                )
+            // Diff Preview & Save Bar (for Photos)
+            if (photo.mediaType == MediaType.PHOTO) {
+                Button(
+                    onClick = { showDiffDialog = true },
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = tokens.accentCyan,
+                        contentColor = Color(0xFF031016)
+                    ),
+                    shape = RoundedCornerShape(14.dp)
+                ) {
+                    Icon(Icons.Outlined.CompareArrows, contentDescription = null)
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        text = "${stringResource(R.string.diff_preview)} (${diffs.size})",
+                        fontWeight = FontWeight.Bold
+                    )
+                }
             }
         }
 
@@ -501,6 +513,11 @@ private fun ForensicsTab(inspection: FullPhotoInspection) {
     val clipboard = LocalClipboardManager.current
 
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        // Video & Audio Telemetry (when inspecting a video)
+        inspection.videoInfo?.let { v ->
+            VideoTelemetryCard(v)
+        }
+
         // Specs Grid
         Column(
             modifier = Modifier
@@ -631,3 +648,113 @@ private fun RightsTab(edited: EditableMetadata, onEdit: ((EditableMetadata) -> E
         MetaField("Orientation (1-8)", edited.orientation) { v -> onEdit { it.copy(orientation = v) } }
     }
 }
+
+@Composable
+fun EditProvenanceCard(prov: EditProvenanceReport) {
+    val tokens = LocalStudioTokens.current
+    val (statusLabel, statusColor) = when (prov.status) {
+        EditStatus.ORIGINAL_CAPTURE -> stringResource(R.string.edit_status_original) to tokens.signalEmerald
+        EditStatus.EDITED_OR_REENCODED -> stringResource(R.string.edit_status_edited) to tokens.accentAmber
+        EditStatus.AI_GENERATED -> stringResource(R.string.edit_status_ai) to tokens.signalCrimson
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(14.dp))
+            .background(tokens.surfacePanel)
+            .border(1.dp, statusColor.copy(alpha = 0.55f), RoundedCornerShape(14.dp))
+            .padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = stringResource(R.string.edit_provenance_title).uppercase(),
+                style = MaterialTheme.typography.labelSmall,
+                color = tokens.textMuted
+            )
+            Surface(
+                color = statusColor.copy(alpha = 0.16f),
+                shape = RoundedCornerShape(6.dp)
+            ) {
+                Text(
+                    text = statusLabel,
+                    color = statusColor,
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                )
+            }
+        }
+
+        ForensicsRow(stringResource(R.string.detected_tool), prov.detectedTool)
+        ForensicsRow(stringResource(R.string.edit_platform), prov.platformOrigin)
+        ForensicsRow("Confidence", prov.confidence)
+
+        if (prov.signals.isNotEmpty()) {
+            HorizontalDivider(color = tokens.borderHairline)
+            prov.signals.forEach { sig ->
+                Text("• $sig", fontSize = 11.sp, color = tokens.textMuted, fontFamily = FontFamily.Monospace)
+            }
+        }
+
+        if (prov.xmpHistorySteps.isNotEmpty()) {
+            HorizontalDivider(color = tokens.borderHairline)
+            Text(
+                text = stringResource(R.string.edit_history_timeline),
+                style = MaterialTheme.typography.labelSmall,
+                color = tokens.accentCyan
+            )
+            prov.xmpHistorySteps.forEachIndexed { idx, step ->
+                Text(
+                    text = "${idx + 1}. [${step.action}] ${step.softwareAgent.ifBlank { "Editor" }} ${step.timestamp}",
+                    fontSize = 11.sp,
+                    color = tokens.textPrimary,
+                    fontFamily = FontFamily.Monospace
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun VideoTelemetryCard(v: VideoMetadataInfo) {
+    val tokens = LocalStudioTokens.current
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(14.dp))
+            .background(tokens.surfacePanel)
+            .border(1.dp, tokens.accentCyan.copy(alpha = 0.45f), RoundedCornerShape(14.dp))
+            .padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        Text(
+            text = stringResource(R.string.video_telemetry).uppercase(),
+            style = MaterialTheme.typography.labelSmall,
+            color = tokens.accentCyan
+        )
+        ForensicsRow("Duration", v.durationFormatted)
+        ForensicsRow("Video Codec", v.videoCodec)
+        ForensicsRow("Frame Rate", v.frameRate)
+        ForensicsRow("Bitrate", v.bitrateFormatted)
+        ForensicsRow("Audio Codec", v.audioCodec)
+        ForensicsRow("Audio Format", "${v.audioSampleRate} · ${v.audioChannels}")
+        ForensicsRow("Container Brand", v.containerBrand)
+        ForensicsRow("Rotation", "${v.rotation}°")
+        if (v.encoderTool.isNotBlank()) {
+            ForensicsRow("Encoder / Muxer", v.encoderTool)
+        }
+        if (v.atomTags.isNotEmpty()) {
+            HorizontalDivider(color = tokens.borderHairline)
+            v.atomTags.forEach { (k, value) ->
+                ForensicsRow(k, value)
+            }
+        }
+    }
+}
+
