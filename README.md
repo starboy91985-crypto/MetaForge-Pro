@@ -9,7 +9,8 @@ Built by **STARBOYZIND** · Kotlin · Jetpack Compose · Material 3 · MVVM · R
 ---
 
 ## Download APK
-Grab the latest signed, R8-minified release APK from **[GitHub Releases](../../releases/latest)** (`app-release.apk`).
+Download the signed, R8-minified **100% Offline Release APK** directly:
+- **[MetaForgePro-v1.0.0.apk (2.2 MB)](https://github.com/starboy91985-crypto/MetaForge-Pro/raw/main/releases/MetaForgePro-v1.0.0.apk)** · or browse [GitHub Releases](../../releases/latest)
 
 ---
 
