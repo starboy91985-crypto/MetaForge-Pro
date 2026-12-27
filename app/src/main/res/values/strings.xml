@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MetaForge Pro</string>
+    <string name="developer_name">STARBOYZIND</string>
+
+    <!-- Navigation & Workspaces -->
+    <string name="nav_gallery">Gallery</string>
+    <string name="nav_inspector">Inspector</string>
+    <string name="nav_ai_lab">AI Lab</string>
+    <string name="nav_batch">Batch</string>
+    <string name="nav_vault">Vault</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Onboarding -->
+    <string name="onboard_skip">Skip</string>
+    <string name="onboard_next">Continue</string>
+    <string name="onboard_back">Back</string>
+    <string name="onboard_finish">Launch Studio</string>
+
+    <string name="onboard_1_badge">OPTICAL FORENSICS &amp; STUDIO</string>
+    <string name="onboard_1_title">Every Pixel Holds a Story. Own It.</string>
+    <string name="onboard_1_desc">Inspect EXIF, XMP, IPTC, C2PA Content Credentials, and hidden AI prompts. Edit metadata with precision or scrub your privacy in one tap.</string>
+    <string name="onboard_feat_1">Deep EXIF, XMP, IPTC &amp; PNG Chunk Parser</string>
+    <string name="onboard_feat_2">AI-Generation &amp; C2PA Provenance Scanner</string>
+    <string name="onboard_feat_3">AES-256-GCM Encrypted Private Vault</string>
+
+    <string name="onboard_2_title">Craft Your Darkroom</string>
+    <string name="onboard_2_desc">Choose your studio surface and preferred language. You can switch anytime.</string>
+    <string name="theme_amoled">AMOLED Pitch Black</string>
+    <string name="theme_amoled_desc">Zero-glare darkroom OLED contrast</string>
+    <string name="theme_light">Crisp Studio White</string>
+    <string name="theme_light_desc">Daylight color-calibrated paper</string>
+    <string name="theme_dynamic">Material You Dynamic</string>
+    <string name="theme_dynamic_desc">Adaptive wallpaper palette (Android 12+)</string>
+    <string name="lang_label">App Language</string>
+    <string name="lang_en">English</string>
+    <string name="lang_hi">हिन्दी (Hindi)</string>
+
+    <string name="onboard_3_title">Privacy &amp; Vault Security</string>
+    <string name="onboard_3_desc">MetaForge Pro processes 100% of your photos locally on-device. No cloud uploads, no telemetry.</string>
+    <string name="accept_terms">I agree to the Terms &amp; Conditions and Privacy Policy (100% offline processing).</string>
+    <string name="setup_pin_optional">Set Up Vault PIN Lock (Optional)</string>
+    <string name="enter_pin_hint">4-6 digit PIN</string>
+    <string name="enable_biometric">Enable Biometric Unlock</string>
+
+    <string name="onboard_4_title">Scoped Storage Access</string>
+    <string name="onboard_4_desc">Grant photo &amp; media location access so MetaForge Pro can read original GPS EXIF coordinates without broad storage permissions.</string>
+    <string name="perm_read_images">Read Photos &amp; Media</string>
+    <string name="perm_read_images_desc">Required to display your gallery and inspect files.</string>
+    <string name="perm_media_location">Access Media Location</string>
+    <string name="perm_media_location_desc">Required by Android to read unredacted GPS coordinates.</string>
+    <string name="grant_permissions">Grant Permissions</string>
+    <string name="permissions_granted">Permissions Granted</string>
+
+    <!-- Gallery -->
+    <string name="search_hint">Search camera, date, filename…</string>
+    <string name="filter_all">All</string>
+    <string name="filter_gps">Has GPS</string>
+    <string name="filter_ai">Has AI Tags</string>
+    <string name="filter_jpg">JPG</string>
+    <string name="filter_png">PNG</string>
+    <string name="filter_webp">WEBP</string>
+    <string name="filter_raw">RAW</string>
+    <string name="filter_heavy">Heavy Meta</string>
+    <string name="no_photos_title">No Photos Found</string>
+    <string name="no_photos_desc">Adjust your filters or grant media permissions in Settings.</string>
+    <string name="photos_count">%1$d items</string>
+
+    <!-- Inspector & Editor -->
+    <string name="tab_camera">Camera</string>
+    <string name="tab_datetime">Date/Time</string>
+    <string name="tab_gps">GPS</string>
+    <string name="tab_forensics">Forensics</string>
+    <string name="tab_rights">Rights</string>
+    <string name="select_photo_prompt">Select a photo from the Gallery to inspect and edit its metadata.</string>
+    <string name="apply_preset">Apply Preset</string>
+    <string name="save_preset">Save as Preset</string>
+    <string name="diff_preview">Diff Preview &amp; Save</string>
+    <string name="save_copy">Save as New Copy</string>
+    <string name="overwrite_original">Overwrite Original</string>
+    <string name="before_label">Before</string>
+    <string name="after_label">After</string>
+    <string name="no_changes">No metadata changes detected.</string>
+    <string name="randomize_gps">Randomize GPS</string>
+    <string name="erase_gps">Erase GPS</string>
+    <string name="lookup_place">Reverse Geocode</string>
+    <string name="move_to_vault">Move to Vault</string>
+
+    <!-- AI-Tag & Privacy Lab -->
+    <string name="ai_lab_title">AI-Tag &amp; Privacy Lab</string>
+    <string name="ai_lab_subtitle">Deep scan for C2PA, XMP DigitalSourceType &amp; AI generation prompts</string>
+    <string name="ai_detected_badge">AI / PROVENANCE MARKERS DETECTED</string>
+    <string name="ai_clean_badge">NO AI MARKERS FOUND</string>
+    <string name="strip_ai_only">Strip AI &amp; Software Tags Only</string>
+    <string name="strip_ai_desc">Removes C2PA, XMP AI tags, and PNG prompt chunks while keeping camera EXIF.</string>
+    <string name="nuclear_scrub">Nuclear Privacy Scrub (100% Clean)</string>
+    <string name="nuclear_scrub_desc">Re-encodes pixel stream to eliminate all EXIF, GPS, XMP, IPTC, C2PA, and thumbnails.</string>
+    <string name="export_quality">Export Quality: %1$d%%</string>
+
+    <!-- Batch Studio -->
+    <string name="batch_title">Batch Studio</string>
+    <string name="batch_selected">%1$d selected</string>
+    <string name="batch_select_all">Select All</string>
+    <string name="batch_clear">Clear</string>
+    <string name="batch_copyright_stamp">Stamp Artist &amp; Copyright</string>
+    <string name="batch_time_shift">Shift Date/Time (Hours)</string>
+    <string name="batch_privacy_scrub">1-Tap Bulk Privacy Scrub</string>
+    <string name="batch_apply_preset">Apply Saved Preset</string>
+
+    <!-- Vault -->
+    <string name="vault_title">Encrypted Vault</string>
+    <string name="vault_locked_title">Vault Locked</string>
+    <string name="vault_locked_desc">Protected with AES-256-GCM &amp; Android Keystore. Unlock with Biometrics or PIN.</string>
+    <string name="unlock_biometric">Unlock with Biometrics</string>
+    <string name="unlock_pin">Unlock with PIN</string>
+    <string name="vault_empty">Your encrypted vault is empty. Import photos from Gallery or Inspector.</string>
+    <string name="export_from_vault">Export Copy</string>
+    <string name="delete_from_vault">Delete Forever</string>
+    <string name="flag_secure_active">FLAG_SECURE Active · Screenshots Blocked</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Studio Settings</string>
+    <string name="global_flag_secure">Block Screenshots App-Wide</string>
+    <string name="global_flag_secure_desc">Enforce FLAG_SECURE across all workspaces, not just Vault.</string>
+    <string name="app_lock_toggle">Lock Entire App on Launch</string>
+    <string name="about_section">About MetaForge Pro</string>
+    <string name="built_by">Crafted by %1$s</string>
+</resources>

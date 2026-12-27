@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MetaForge Pro</string>
+    <string name="developer_name">STARBOYZIND</string>
+
+    <!-- Navigation & Workspaces -->
+    <string name="nav_gallery">गैलरी</string>
+    <string name="nav_inspector">इंस्पेक्टर</string>
+    <string name="nav_ai_lab">AI लैब</string>
+    <string name="nav_batch">बैच</string>
+    <string name="nav_vault">वॉल्ट</string>
+    <string name="nav_settings">सेटिंग्स</string>
+
+    <!-- Onboarding -->
+    <string name="onboard_skip">छोड़ें</string>
+    <string name="onboard_next">आगे बढ़ें</string>
+    <string name="onboard_back">पीछे</string>
+    <string name="onboard_finish">स्टूडियो शुरू करें</string>
+
+    <string name="onboard_1_badge">ऑप्टिकल फ़ोरेंसिक्स और स्टूडियो</string>
+    <string name="onboard_1_title">हर पिक्सेल में एक कहानी है।</string>
+    <string name="onboard_1_desc">EXIF, XMP, IPTC, C2PA और छिपे हुए AI प्रॉम्प्ट देखें। मेटाडेटा संपादित करें या एक टैप में अपनी गोपनीयता सुरक्षित करें।</string>
+    <string name="onboard_feat_1">गहन EXIF, XMP, IPTC और PNG चंक पार्सर</string>
+    <string name="onboard_feat_2">AI-जनरेशन और C2PA प्रोवेनेंस स्कैनर</string>
+    <string name="onboard_feat_3">AES-256-GCM एन्क्रिप्टेड प्राइवेट वॉल्ट</string>
+
+    <string name="onboard_2_title">अपना डार्करूम चुनें</string>
+    <string name="onboard_2_desc">अपनी पसंद की थीम और भाषा चुनें। आप इसे कभी भी बदल सकते हैं।</string>
+    <string name="theme_amoled">AMOLED पिच ब्लैक</string>
+    <string name="theme_amoled_desc">ज़्यादा कॉन्ट्रास्ट वाला डार्करूम OLED मोड</string>
+    <string name="theme_light">क्रिस्प स्टूडियो व्हाइट</string>
+    <string name="theme_light_desc">साफ़ और सटीक डेलाइट थीम</string>
+    <string name="theme_dynamic">मटेरियल यू डायनामिक</string>
+    <string name="theme_dynamic_desc">वॉलपेपर के अनुसार रंग (Android 12+)</string>
+    <string name="lang_label">ऐप की भाषा</string>
+    <string name="lang_en">English</string>
+    <string name="lang_hi">हिन्दी (Hindi)</string>
+
+    <string name="onboard_3_title">गोपनीयता और वॉल्ट सुरक्षा</string>
+    <string name="onboard_3_desc">MetaForge Pro आपकी सभी फ़ोटो को 100% ऑफ़लाइन प्रोसेस करता है। कोई क्लाउड अपलोड नहीं।</string>
+    <string name="accept_terms">मैं नियम एवं शर्तें और गोपनीयता नीति (100% ऑफ़लाइन प्रोसेसिंग) से सहमत हूँ।</string>
+    <string name="setup_pin_optional">वॉल्ट PIN लॉक सेट करें (वैकल्पिक)</string>
+    <string name="enter_pin_hint">4-6 अंकों का PIN</string>
+    <string name="enable_biometric">बायोमेट्रिक अनलॉक सक्षम करें</string>
+
+    <string name="onboard_4_title">स्कोप्ड स्टोरेज अनुमति</string>
+    <string name="onboard_4_desc">कृपया फ़ोटो और मीडिया लोकेशन की अनुमति दें ताकि ऐप असली GPS EXIF पढ़ सके।</string>
+    <string name="perm_read_images">फ़ोटो और मीडिया पढ़ें</string>
+    <string name="perm_read_images_desc">गैलरी दिखाने और फ़ाइलें जांचने के लिए आवश्यक।</string>
+    <string name="perm_media_location">मीडिया लोकेशन एक्सेस</string>
+    <string name="perm_media_location_desc">असली GPS निर्देशांक पढ़ने के लिए Android द्वारा आवश्यक।</string>
+    <string name="grant_permissions">अनुमतियाँ दें</string>
+    <string name="permissions_granted">अनुमतियाँ मिल गईं</string>
+
+    <!-- Gallery -->
+    <string name="search_hint">कैमरा, तारीख या फ़ाइल नाम खोजें…</string>
+    <string name="filter_all">सभी</string>
+    <string name="filter_gps">GPS मौजूद</string>
+    <string name="filter_ai">AI टैग</string>
+    <string name="filter_jpg">JPG</string>
+    <string name="filter_png">PNG</string>
+    <string name="filter_webp">WEBP</string>
+    <string name="filter_raw">RAW</string>
+    <string name="filter_heavy">भारी मेटा</string>
+    <string name="no_photos_title">कोई फ़ोटो नहीं मिली</string>
+    <string name="no_photos_desc">फ़िल्टर बदलें या सेटिंग्स में मीडिया अनुमति दें।</string>
+    <string name="photos_count">%1$d फ़ोटो</string>
+
+    <!-- Inspector & Editor -->
+    <string name="tab_camera">कैमरा</string>
+    <string name="tab_datetime">तारीख/समय</string>
+    <string name="tab_gps">GPS</string>
+    <string name="tab_forensics">फ़ोरेंसिक्स</string>
+    <string name="tab_rights">अधिकार</string>
+    <string name="select_photo_prompt">मेटाडेटा देखने और संपादित करने के लिए गैलरी से कोई फ़ोटो चुनें।</string>
+    <string name="apply_preset">प्रीसेट लागू करें</string>
+    <string name="save_preset">प्रीसेट सहेजें</string>
+    <string name="diff_preview">बदलाव देखें और सहेजें</string>
+    <string name="save_copy">नई कॉपी सहेजें</string>
+    <string name="overwrite_original">असली फ़ाइल बदलें</string>
+    <string name="before_label">पहले</string>
+    <string name="after_label">बाद में</string>
+    <string name="no_changes">कोई मेटाडेटा बदलाव नहीं हुआ।</string>
+    <string name="randomize_gps">GPS रैंडम करें</string>
+    <string name="erase_gps">GPS मिटाएं</string>
+    <string name="lookup_place">स्थान का नाम खोजें</string>
+    <string name="move_to_vault">वॉल्ट में भेजें</string>
+
+    <!-- AI-Tag & Privacy Lab -->
+    <string name="ai_lab_title">AI-टैग और गोपनीयता लैब</string>
+    <string name="ai_lab_subtitle">C2PA, XMP DigitalSourceType और AI प्रॉम्प्ट की गहन जांच</string>
+    <string name="ai_detected_badge">AI / प्रोवेनेंस मार्कर मिले</string>
+    <string name="ai_clean_badge">कोई AI मार्कर नहीं मिला</string>
+    <string name="strip_ai_only">केवल AI और सॉफ़्टवेयर टैग हटाएं</string>
+    <string name="strip_ai_desc">कैमरा EXIF सुरक्षित रखते हुए C2PA, XMP AI टैग और PNG प्रॉम्प्ट हटाता है।</string>
+    <string name="nuclear_scrub">न्यूक्लियर प्राइवेसी स्क्रब (100% साफ़)</string>
+    <string name="nuclear_scrub_desc">सभी EXIF, GPS, XMP, IPTC, C2PA और थंबनेल हटाने के लिए इमेज को री-एन्कोड करता है।</string>
+    <string name="export_quality">एक्सपोर्ट क्वालिटी: %1$d%%</string>
+
+    <!-- Batch Studio -->
+    <string name="batch_title">बैच स्टूडियो</string>
+    <string name="batch_selected">%1$d चयनित</string>
+    <string name="batch_select_all">सभी चुनें</string>
+    <string name="batch_clear">साफ़ करें</string>
+    <string name="batch_copyright_stamp">कलाकार और कॉपीराइट जोड़ें</string>
+    <string name="batch_time_shift">तारीख/समय शिफ्ट करें (घंटे)</string>
+    <string name="batch_privacy_scrub">1-टैप बल्क प्राइवेसी स्क्रब</string>
+    <string name="batch_apply_preset">सहेजा गया प्रीसेट लागू करें</string>
+
+    <!-- Vault -->
+    <string name="vault_title">एन्क्रिप्टेड वॉल्ट</string>
+    <string name="vault_locked_title">वॉल्ट लॉक है</string>
+    <string name="vault_locked_desc">AES-256-GCM और Android Keystore से सुरक्षित। बायोमेट्रिक या PIN से खोलें।</string>
+    <string name="unlock_biometric">बायोमेट्रिक से खोलें</string>
+    <string name="unlock_pin">PIN से खोलें</string>
+    <string name="vault_empty">आपका वॉल्ट खाली है। गैलरी या इंस्पेक्टर से फ़ोटो जोड़ें।</string>
+    <string name="export_from_vault">कॉपी एक्सपोर्ट करें</string>
+    <string name="delete_from_vault">हमेशा के लिए हटाएं</string>
+    <string name="flag_secure_active">FLAG_SECURE सक्रिय · स्क्रीनशॉट ब्लॉक</string>
+
+    <!-- Settings -->
+    <string name="settings_title">स्टूडियो सेटिंग्स</string>
+    <string name="global_flag_secure">पूरे ऐप में स्क्रीनशॉट ब्लॉक करें</string>
+    <string name="global_flag_secure_desc">केवल वॉल्ट ही नहीं, सभी स्क्रीन पर FLAG_SECURE लागू करें।</string>
+    <string name="app_lock_toggle">ऐप खोलते समय लॉक मांगें</string>
+    <string name="about_section">MetaForge Pro के बारे में</string>
+    <string name="built_by">%1$s द्वारा निर्मित</string>
+</resources>

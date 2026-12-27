@@ -1,0 +1,31 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#090B0E"
+        android:pathData="M0,0h108v108h-108z" />
+    <!-- Outer precision aperture ring -->
+    <path
+        android:pathData="M54,18 A36,36 0 1,1 53.99,18 Z"
+        android:strokeWidth="2.5"
+        android:strokeColor="#00E5FF"
+        android:fillColor="#00000000" />
+    <!-- Geometric Hex Shield -->
+    <path
+        android:pathData="M54,27 L77,40.5 L77,67.5 L54,81 L31,67.5 L31,40.5 Z"
+        android:strokeWidth="2.2"
+        android:strokeColor="#FFB300"
+        android:fillColor="#111822" />
+    <!-- Aperture Blades / Forge Core -->
+    <path
+        android:fillColor="#00E5FF"
+        android:pathData="M54,37 L63,54 L54,71 L45,54 Z" />
+    <path
+        android:fillColor="#FFB300"
+        android:pathData="M39,54 L54,46 L69,54 L54,62 Z" />
+    <path
+        android:fillColor="#090B0E"
+        android:pathData="M54,48 A6,6 0 1,1 53.99,48 Z" />
+</vector>
